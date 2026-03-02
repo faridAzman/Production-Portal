@@ -1,0 +1,116 @@
+# ============================================================================
+# VISUAL STUDIO & IDE
+# ============================================================================
+.vs/
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.user
+*.userprefs
+*.suo
+*.sln.iml
+*.swp
+*.swo
+*~
+
+# ============================================================================
+# .NET / C# BUILD ARTIFACTS
+# ============================================================================
+# Binaries
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+*.dll
+*.exe
+*.o
+*.so
+*.dylib
+
+# NuGet
+.nuget/
+packages/
+*.nupkg
+*.snupkg
+.packages/
+
+# Project files
+*.csproj.user
+*.vbproj.user
+*.csproj.vspscc
+*.vbproj.vspscc
+
+# ============================================================================
+# NODE / FRONTEND BUILD ARTIFACTS
+# ============================================================================
+Frontend/node_modules/
+Frontend/dist/
+Frontend/dist-ssr/
+Frontend/.vite/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================================================
+# RUNTIME & ENVIRONMENT
+# ============================================================================
+# Development-specific settings (keep template, exclude local overrides)
+appsettings.Development.json
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.template.json
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# ============================================================================
+# OPERATING SYSTEM
+# ============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ============================================================================
+# BUILD & DEPLOYMENT OUTPUTS
+# ============================================================================
+publish/
+PublishProfiles/
+Properties/PublishProfiles/
+
+# ============================================================================
+# EDITOR TEMPORARY FILES
+# ============================================================================
+*.tmp
+*.bak
+*.backup
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# ============================================================================
+# OS SPECIFIC
+# ============================================================================
+*.sublime-workspace
+.ruby-version
+.python-version
+
+# ============================================================================
+# LOCAL DEVELOPMENT
+# ============================================================================
+launchSettings.jsonGIT-PUSH-GUIDE.md
+GITHUB-READY.md

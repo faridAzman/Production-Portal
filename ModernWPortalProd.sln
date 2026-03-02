@@ -1,0 +1,29 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Backend", "Backend", "{1AE8ACA6-933B-BF2A-3671-3E2EAC007D16}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProductionPortalAPI", "Backend\ProductionPortalAPI\ProductionPortalAPI.csproj", "{679B9951-8D38-BBE6-C5D9-9370B4EB9D8E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{679B9951-8D38-BBE6-C5D9-9370B4EB9D8E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{679B9951-8D38-BBE6-C5D9-9370B4EB9D8E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{679B9951-8D38-BBE6-C5D9-9370B4EB9D8E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{679B9951-8D38-BBE6-C5D9-9370B4EB9D8E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{679B9951-8D38-BBE6-C5D9-9370B4EB9D8E} = {1AE8ACA6-933B-BF2A-3671-3E2EAC007D16}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {506D0605-589C-4B93-B39E-C624B5FA9AF0}
+	EndGlobalSection
+EndGlobal
