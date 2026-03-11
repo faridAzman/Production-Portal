@@ -1,6 +1,6 @@
 # Production Portal - Complete Folder Structure
 
-**Last Updated:** January 27, 2026  
+**Last Updated:** March 10, 2026  
 **After Cleanup:** All unused files removed
 
 ---
@@ -39,7 +39,8 @@ Backend/
     │
     ├── 📁 Controllers/
     │   ├── 📄 AuthController.cs         (Authentication endpoints)
-    │   └── 📄 OilPositionController.cs  (Oil position endpoints)
+    │   ├── 📄 OilPositionController.cs  (Oil position endpoints)
+    │   └── 📄 ProductionLotController.cs (Production lot endpoints)
     │
     ├── 📁 Data/
     │   └── 📄 ApplicationDbContext.cs   (Entity Framework DB context)
@@ -49,6 +50,11 @@ Backend/
     │   ├── 📄 OP_StockCategory.cs       (Stock category model)
     │   ├── 📄 OP_StockEntryHeader.cs    (Entry header model)
     │   ├── 📄 OP_StockValue.cs          (Stock value model)
+    │   ├── 📄 PR_LookupOption.cs        (Lookup model mapped to PR_ production lot tables)
+    │   ├── 📄 PR_ItemRegisterFgs.cs     (FGS lookup model from SQL view)
+    │   ├── 📄 PR_ItemRegisterOil.cs     (Oil lookup model from SQL view)
+    │   ├── 📄 PR_ProductionLot.cs       (Transaction model mapped to PR_ production lot tables)
+    │   ├── 📄 PR_TankLookup.cs          (Tank lookup model from SQL table)
     │   ├── 📄 SAUser.cs                 (SAP user model)
     │   └── 📄 User.cs                   (Application user model)
     │
@@ -85,6 +91,8 @@ Frontend/
 │   │   ├── 📄 OilPositionList.tsx      (Oil position list view)
 │   │   ├── 📄 OilPositionEntry.tsx     (Oil position data entry form)
 │   │   ├── 📄 OilPositionMaintenance.tsx (Product & category management)
+│   │   ├── 📄 ProductionLotList.tsx    (Production lot primary list view)
+│   │   ├── 📄 ProductionLotEntry.tsx   (Production lot data entry form)
 │   │   ├── 📄 Register.tsx             (User registration form)
 │   │   └── 📄 Skeleton.tsx             (Loading skeleton components)
 │   │
@@ -154,6 +162,7 @@ Frontend/
 | **008-Code-Citations.md** | Code attribution and sources |
 | **009-Tech-Stack.md** | Complete technology stack documentation |
 | **010-Cleanup-Report.md** | Project cleanup and unused files report |
+| **docs/plans/2026-03-10-production-lot-design.md** | Production lot module design summary |
 
 ---
 
@@ -175,13 +184,13 @@ The following folders are **auto-generated** during build and should be added to
 
 | Category | Count | Status |
 |----------|-------|--------|
-| **Frontend Components** | 8 | ✓ Active |
+| **Frontend Components** | 10 | ✓ Active |
 | **Frontend UI Components** | 1 | ✓ Active |
-| **Backend Controllers** | 2 | ✓ Active |
+| **Backend Controllers** | 3 | ✓ Active |
 | **Backend Auth Services** | 2 | ✓ Active |
-| **Backend Models** | 6 | ✓ Active |
+| **Backend Models** | 11 | ✓ Active |
 | **Configuration Files** | 10+ | ✓ Active |
-| **Documentation Files** | 10 | ✓ Active |
+| **Documentation Files** | 11+ | ✓ Active |
 | **Deleted Unused Files** | 5 | ✓ Removed |
 
 ---
