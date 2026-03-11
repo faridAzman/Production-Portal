@@ -1,0 +1,16 @@
+{
+  "ProductionLotRackLocations": {
+    "Systems": [
+      {
+        "Code": "493",
+        "Rows": 21,
+        "Columns": ["A", "B", "C"]
+      },
+      {
+        "Code": "551",
+        "Rows": 18,
+        "Columns": ["A", "B", "C", "D"]
+      }
+    ]
+  }
+}

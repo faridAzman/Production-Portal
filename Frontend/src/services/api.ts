@@ -1,11 +1,61 @@
 import axios from 'axios';
 
-// Use environment variable or fallback to production URL
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://192.168.1.47:8531/api';
+// Prefer an explicit environment variable, otherwise use the same-origin /api path.
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+
+const getStoredToken = () => {
+  if (typeof window === 'undefined') {
+    return null;
+  }
+
+  return localStorage.getItem('token');
+};
 
 const api = axios.create({
   baseURL: API_BASE_URL,
 });
+
+const initialToken = getStoredToken();
+if (initialToken) {
+  api.defaults.headers.common['Authorization'] = `Bearer ${initialToken}`;
+}
+
+const clearPersistedAuth = () => {
+  localStorage.removeItem('token');
+  localStorage.removeItem('userId');
+  localStorage.removeItem('role');
+  delete api.defaults.headers.common['Authorization'];
+};
+
+api.interceptors.request.use((config) => {
+  const storedToken = getStoredToken();
+  const hasAuthHeader = Boolean(config.headers?.Authorization || config.headers?.authorization);
+
+  if (storedToken && !hasAuthHeader) {
+    config.headers = config.headers ?? {};
+    config.headers.Authorization = `Bearer ${storedToken}`;
+  }
+
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status;
+    const authHeader = error.config?.headers?.Authorization ?? error.config?.headers?.authorization;
+
+    if (status === 401 && authHeader) {
+      clearPersistedAuth();
+
+      if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
+        window.location.assign('/login');
+      }
+    }
+
+    return Promise.reject(error);
+  }
+);
 
 // Function to set auth token
 export const setAuthToken = (token: string | null) => {
@@ -113,6 +163,118 @@ export interface SsoAuthResponse {
   role: string;
 }
 
+export interface LookupOption {
+  lookupOptionID: number;
+  lookupType: string;
+  lookupCode: string;
+  lookupName: string | null;
+  qtyShip?: number | null;
+  allocatedQtyMt?: number | null;
+  remainingQtyMt?: number | null;
+}
+
+export interface ProductionLotListParams {
+  lotNumber?: string;
+  oilCode?: string;
+  fgsCode?: string;
+  storageTank?: string;
+  labType?: string;
+  status?: string;
+  shipmentNo?: string;
+  bypassQaRequest?: boolean;
+  productionStartFrom?: string;
+  productionStartTo?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface ProductionLotLineGroup {
+  productionLotShipmentID?: number;
+  shipmentNo: string;
+  qtyShip: number;
+  allocatedQtyMt: number;
+  shipmentRemainingQtyMt: number;
+  locations: string[];
+}
+
+export interface SaveProductionLotLine {
+  productionLotShipmentID?: number;
+  shipmentNo: string;
+  allocatedQtyMt: number;
+  locations: string[];
+}
+
+export interface ProductionLotListItem {
+  productionLotID: number;
+  lotNumber: string;
+  oilCode: string;
+  oilName: string;
+  fgsCode: string;
+  fgsName: string;
+  storageTank: string;
+  quantityMt: number;
+  allocatedQtyMt: number;
+  remainingQtyMt: number;
+  sampleSentDate: string | null;
+  estimatedResultDate: string | null;
+  labType: string;
+  testMethod: string;
+  dioxinResult: number | null;
+  nickelResult: number | null;
+  productionStartDate: string | null;
+  productionEndDate: string | null;
+  status: string;
+  bypassQaRequest: boolean;
+  lines: ProductionLotLineGroup[];
+  createdBy: string;
+  createdAt: string;
+  updatedBy: string | null;
+  updatedAt: string | null;
+}
+
+export interface ProductionLotListResponse {
+  items: ProductionLotListItem[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+}
+
+export type ProductionLot = ProductionLotListItem;
+
+export interface ProductionLotLookups {
+  oils: LookupOption[];
+  fgsItems: LookupOption[];
+  storageTanks: LookupOption[];
+  rackLocations: LookupOption[];
+  shipmentNumbers: LookupOption[];
+}
+
+export interface SaveProductionLotRequest {
+  lotNumber: string;
+  oilCode: string;
+  oilName: string;
+  fgsCode: string;
+  fgsName: string;
+  storageTank: string;
+  quantityMt: number;
+  sampleSentDate: string | null;
+  estimatedResultDate: string | null;
+  labType: string;
+  testMethod: string;
+  dioxinResult: number | null;
+  nickelResult: number | null;
+  productionStartDate: string | null;
+  productionEndDate: string | null;
+  status: string;
+  bypassQaRequest: boolean;
+  lines: SaveProductionLotLine[];
+}
+
+export interface SaveProductionLotResponse {
+  message: string;
+  productionLotID: number;
+}
+
 export const oilPositionApi = {
   getList: async (): Promise<OilPositionHeader[]> => {
     const response = await api.get('/OilPosition/list');
@@ -215,6 +377,33 @@ export const authApi = {
     const response = await axios.post(`${API_BASE_URL}/Auth/logout`, {}, {
       headers: { Authorization: `Bearer ${token}` },
     });
+    return response.data;
+  },
+};
+
+export const productionLotApi = {
+  getList: async (params: ProductionLotListParams): Promise<ProductionLotListResponse> => {
+    const response = await api.get('/ProductionLot/list', { params });
+    return response.data;
+  },
+
+  getById: async (id: number): Promise<ProductionLot> => {
+    const response = await api.get(`/ProductionLot/${id}`);
+    return response.data;
+  },
+
+  getLookups: async (): Promise<ProductionLotLookups> => {
+    const response = await api.get('/ProductionLot/lookups');
+    return response.data;
+  },
+
+  create: async (data: SaveProductionLotRequest): Promise<SaveProductionLotResponse> => {
+    const response = await api.post('/ProductionLot', data);
+    return response.data;
+  },
+
+  update: async (id: number, data: SaveProductionLotRequest): Promise<SaveProductionLotResponse> => {
+    const response = await api.put(`/ProductionLot/${id}`, data);
     return response.data;
   },
 };

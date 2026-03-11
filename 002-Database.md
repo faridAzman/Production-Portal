@@ -218,6 +218,7 @@ BEGIN
         LEFT JOIN OP_Products p ON v.ProductID = p.ProductID
     ) AS src
     PIVOT (
+
         MAX(Value) FOR PivotColumn IN (' + @columns + ')
     ) AS pvt
     ORDER BY No;';
@@ -278,3 +279,19 @@ SET NOCOUNT ON;
 END
 
 GO
+
+# Production Lot Module
+
+- SQL creation script: `Database/2026-03-10-production-lot-module.sql`
+- SQL alteration script for existing databases: `Database/2026-03-10-production-lot-shipmentno-multi.sql`
+- Manual execution only. The application does not apply this script automatically.
+- New objects introduced:
+    - `dbo.PR_ProductionLot`
+    - `dbo.PR_LookupOption`
+- Production lot lookup sources:
+    - Oil: `dbo.cv_IV_ItemRegister_OIL` using `InvtCode` and `InvtDesc`
+    - FGS: `dbo.cv_IV_ItemRegister_FGS` using `InvtCode` and `InvtDesc`
+    - Tank: `SELECT TankID, Description FROM dbo.Stk_TankMaster WHERE Active = 1`
+    - Rack locations and shipment numbers remain in `PR_LookupOption`
+- `PR_ProductionLot.Locations` stores multiple rack values as a single `|` separated string in v1.
+- `PR_ProductionLot.ShipmentNo` stores multiple shipment numbers as a single `|` separated string in v1.

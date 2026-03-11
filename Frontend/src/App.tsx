@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import Login from './components/Login';
 import { SsoLogin } from './components/SsoLogin';
 import Dashboard from './components/Dashboard';
+import ProductionLotModule from './components/ProductionLotModule';
 import { setAuthToken } from './services/api';
 import { SsoHandler } from './services/ssoHandler';
 
@@ -82,6 +83,17 @@ function App() {
           element={
             isAuthenticated ? (
               <Dashboard userId={userId} role={role} token={token} onLogout={handleLogout} />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        <Route
+          path="/ProductionLot"
+          element={
+            isAuthenticated ? (
+              <ProductionLotModule userId={userId} onLogout={handleLogout} />
             ) : (
               <Navigate to="/login" replace />
             )
