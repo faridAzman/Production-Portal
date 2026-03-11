@@ -8,6 +8,8 @@ using ProductionPortalAPI.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Configuration.AddJsonFile("config.json", optional: true, reloadOnChange: true);
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -17,6 +19,9 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.Configure<ProductionLotRackLocationOptions>(
+    builder.Configuration.GetSection(ProductionLotRackLocationOptions.SectionName));
 
 builder.Services.AddCors(options =>
 {
