@@ -161,6 +161,7 @@ export interface SsoAuthResponse {
   token: string;
   userID: string;
   role: string;
+  email: string;
 }
 
 export interface LookupOption {
@@ -353,7 +354,7 @@ export const oilPositionApi = {
 };
 
 export const authApi = {
-  login: async (userID: string, password: string): Promise<{ token: string; userID: string; role: string }> => {
+  login: async (userID: string, password: string): Promise<{ token: string; userID: string; role: string; email: string }> => {
     const response = await axios.post(`${API_BASE_URL}/Auth/login`, { userID, password });
     return response.data;
   },

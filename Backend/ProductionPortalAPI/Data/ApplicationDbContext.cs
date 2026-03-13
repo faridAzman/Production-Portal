@@ -21,6 +21,8 @@ namespace ProductionPortalAPI.Data
         public DbSet<PR_TankLookup> PR_TankLookups { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<SAUser> SAUsers { get; set; }
+        public DbSet<PublicHoliday> PublicHolidays { get; set; }
+        public DbSet<AuditLog> AuditLogs { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -684,7 +684,7 @@ export default function ProductionLotEntry() {
   }
 
   return (
-    <div className="fade-in space-y-4 pb-24 text-[13px] text-slate-700">
+    <div className="fade-in space-y-4 text-[13px] text-slate-700">
       <div className={`${sectionSurfaceClassName} overflow-hidden p-0`}>
         <div className="flex flex-wrap items-start justify-between gap-4 bg-[linear-gradient(135deg,rgba(15,23,42,0.05),rgba(14,165,233,0.09),rgba(255,255,255,0.72))] px-5 py-5">
           <div className="max-w-3xl">
@@ -727,6 +727,57 @@ export default function ProductionLotEntry() {
                 <div>Updated: {formatAuditDateTime(audit.updatedAt)} by {audit.updatedBy}</div>
               ) : null}
             </div>
+          </div>
+        </div>
+        <div className="border-t border-slate-200/50 px-5 py-4">
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            <button
+              onClick={() => navigate(returnTo)}
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-slate-300 bg-white px-3.5 text-[12px] font-semibold text-slate-700 transition hover:bg-slate-50"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to List
+            </button>
+            <button
+              onClick={handleCreateNew}
+              disabled={saving}
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-3.5 text-[12px] font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <PackagePlus className="h-3.5 w-3.5" />
+              New
+            </button>
+            <button
+              onClick={() => handleSave(false)}
+              disabled={saving || isClosedStatus}
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3.5 text-[12px] font-semibold text-sky-900 transition hover:bg-sky-100 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <Save className="h-3.5 w-3.5" />
+              Save
+            </button>
+            <button
+              onClick={() => handleSave(true)}
+              disabled={saving || isClosedStatus}
+              className="inline-flex h-9 items-center gap-2 rounded-full bg-sky-600 px-3.5 text-[12px] font-semibold text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <Save className="h-3.5 w-3.5" />
+              Save & Close
+            </button>
+            <button
+              onClick={() => handleSave(false, STATUS_CONFIRM)}
+              disabled={saving || !canConfirm}
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3.5 text-[12px] font-semibold text-amber-900 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Confirm
+            </button>
+            <button
+              onClick={() => handleSave(true, STATUS_CLOSED)}
+              disabled={saving || !canCloseLot}
+              className="inline-flex h-9 items-center gap-2 rounded-full bg-emerald-600 px-3.5 text-[12px] font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Close Lot
+            </button>
           </div>
         </div>
       </div>
@@ -1115,57 +1166,6 @@ export default function ProductionLotEntry() {
         </section>
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 border-t border-slate-200/90 bg-white/88 px-4 py-3 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[calc(100%-2rem)] flex-wrap items-center justify-end gap-3 xl:max-w-[calc(100%-19rem)]">
-          <button
-            onClick={() => navigate(returnTo)}
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-slate-300 bg-white px-3.5 text-[12px] font-semibold text-slate-700 transition hover:bg-slate-50"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to List
-          </button>
-          <button
-            onClick={handleCreateNew}
-            disabled={saving}
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-3.5 text-[12px] font-semibold text-slate-700 transition hover:bg-slate-100"
-          >
-            <PackagePlus className="h-3.5 w-3.5" />
-            New
-          </button>
-          <button
-            onClick={() => handleSave(false)}
-            disabled={saving || isClosedStatus}
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3.5 text-[12px] font-semibold text-sky-900 transition hover:bg-sky-100 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <Save className="h-3.5 w-3.5" />
-            Save
-          </button>
-          <button
-            onClick={() => handleSave(true)}
-            disabled={saving || isClosedStatus}
-            className="inline-flex h-9 items-center gap-2 rounded-full bg-sky-600 px-3.5 text-[12px] font-semibold text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <Save className="h-3.5 w-3.5" />
-            Save & Close
-          </button>
-          <button
-            onClick={() => handleSave(false, STATUS_CONFIRM)}
-            disabled={saving || !canConfirm}
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3.5 text-[12px] font-semibold text-amber-900 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            Confirm
-          </button>
-          <button
-            onClick={() => handleSave(true, STATUS_CLOSED)}
-            disabled={saving || !canCloseLot}
-            className="inline-flex h-9 items-center gap-2 rounded-full bg-emerald-600 px-3.5 text-[12px] font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            Close Lot
-          </button>
-        </div>
-      </div>
     </div>
   );
 }

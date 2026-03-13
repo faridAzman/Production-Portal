@@ -49,6 +49,7 @@ namespace ProductionPortalAPI.Controllers
             public string Token { get; set; } = string.Empty;
             public string UserID { get; set; } = string.Empty;
             public string Role { get; set; } = string.Empty;
+            public string Email { get; set; } = string.Empty;
         }
 
         public class SsoAuthRequest
@@ -80,7 +81,8 @@ namespace ProductionPortalAPI.Controllers
             {
                 Token = token,
                 UserID = user.UserID,
-                Role = user.Role
+                Role = user.Role,
+                Email = ConstructEmailFromUserId(user.UserID)
             });
         }
 
@@ -125,7 +127,8 @@ namespace ProductionPortalAPI.Controllers
             {
                 Token = token,
                 UserID = userId,
-                Role = role ?? "user"
+                Role = role ?? "user",
+                Email = ConstructEmailFromUserId(userId)
             });
         }
 
@@ -168,6 +171,48 @@ namespace ProductionPortalAPI.Controllers
             return Ok("Logged out successfully");
         }
 
+        [Authorize]
+        [HttpGet("last-login")]
+        public async Task<IActionResult> GetLastLogin()
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrWhiteSpace(userId))
+                return Unauthorized("User not found in token");
+
+            try
+            {
+                // Get the latest audit log entry for this user (or use a dedicated login history table if available)
+                // For now, we'll use the timestamp from the JWT token as the current login time
+                // In a production system, you'd query a LoginHistory table
+                var lastLogin = await _context.AuditLogs
+                    .Where(a => a.UserId.ToString() == userId && a.ActionType == "Login")
+                    .OrderByDescending(a => a.Timestamp)
+                    .FirstOrDefaultAsync();
+
+                if (lastLogin == null)
+                {
+                    // If no login audit entry, return current time as first login
+                    return Ok(new
+                    {
+                        lastLoginTime = DateTime.Now.ToString("o"),
+                        userId = userId,
+                        message = "First login or no previous login records"
+                    });
+                }
+
+                return Ok(new
+                {
+                    lastLoginTime = lastLogin.Timestamp.ToString("o"),
+                    userId = userId
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching last login info");
+                return StatusCode(500, new { message = "Error fetching last login info", error = ex.Message });
+            }
+        }
+
         private string GenerateJwtToken(User user)
         {
             var claims = new[]
@@ -189,6 +234,17 @@ namespace ProductionPortalAPI.Controllers
                 signingCredentials: creds);
 
             return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+
+        private string ConstructEmailFromUserId(string userId)
+        {
+            // Convert UserID (e.g., "farid.abdul") to email format (e.g., "farid.abdul@company.com")
+            // If UserID doesn't contain a dot, append @company.com
+            if (!userId.Contains("@"))
+            {
+                return $"{userId}@company.com";
+            }
+            return userId; // Already in email format
         }
     }
 }

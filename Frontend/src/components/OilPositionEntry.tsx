@@ -193,6 +193,9 @@ export default function OilPositionEntry({
     // 🔟.5️⃣ Recalculate totals for group 6 (now includes all calculated oil products)
     calculateRowTotalsForGroups(grid, ["6"], productsData, categoriesData);
 
+    // 🔟.75️⃣ Assign P product to rows 6.0 and 6.1 from row 1.0
+    assignRow6PProductValues(grid, productsData, categoriesData);
+
     // 1️⃣1️⃣ Calculate row 7.0 (7.0 = 1.0 + 4.0 + 5.0 + 6.0)
     calculateRow7Total(grid, productsData, categoriesData);
 
@@ -724,6 +727,48 @@ export default function OilPositionEntry({
     });
   };
 
+  // Step 10.75: Assign P product to rows 6.0 and 6.1 from row 1.0
+  const assignRow6PProductValues = (
+    grid: Record<string, Record<string, number | null>>,
+    productsData: Product[],
+    categoriesData: Category[]
+  ) => {
+    // Find P product
+    const pProduct = productsData.find((p) => p.productCode === "P");
+    if (!pProduct) return;
+
+    // Find rows
+    const row1 = categoriesData.find((c) => c.no === "1.0");
+    const row6 = categoriesData.find((c) => c.no === "6.0");
+    const row6_1 = categoriesData.find((c) => c.no === "6.1");
+
+    if (!row1 || !row1.categoryID || !row6 || !row6.categoryID || !row6_1 || !row6_1.categoryID) {
+      console.log("❌ Required rows (1.0, 6.0, 6.1) not found for P product assignment");
+      return;
+    }
+
+    // Get P value from row 1.0
+    const pValue = grid[row1.categoryID]?.[pProduct.productID] ?? 0;
+
+    // Assign to row 6.0
+    if (!grid[row6.categoryID]) {
+      grid[row6.categoryID] = {};
+    }
+    grid[row6.categoryID][pProduct.productID] = pValue;
+
+    // Assign to row 6.1
+    if (!grid[row6_1.categoryID]) {
+      grid[row6_1.categoryID] = {};
+    }
+    grid[row6_1.categoryID][pProduct.productID] = pValue;
+
+    if (pValue > 0) {
+      console.log(
+        `✅ Row 6.0 & 6.1 - P: ${pValue.toFixed(2)} (from row 1.0)`
+      );
+    }
+  };
+
   // Step 11: Calculate row 7.0 total (7.0 = 1.0 + 4.0 + 5.0 + 6.0)
   const calculateRow7Total = (
     grid: Record<string, Record<string, number | null>>,
@@ -919,7 +964,7 @@ export default function OilPositionEntry({
           </h2>
           <div className="flex gap-2">
             <div
-              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-gray-800 border border-blue-500 hover:bg-gray-200 hover:border-blue-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation"
+              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-gray-800 border border-indigo-500 hover:bg-gray-200 hover:border-indigo-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation"
               onClick={onBackToList}
             >
               <svg
@@ -938,7 +983,7 @@ export default function OilPositionEntry({
               Back to List
             </div>
             <div
-              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-green-800 border border-blue-500 hover:bg-green-200 hover:border-blue-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation"
+              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-green-800 border border-indigo-500 hover:bg-green-200 hover:border-indigo-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation"
               onClick={handleSave}
             >
               <svg
@@ -957,7 +1002,7 @@ export default function OilPositionEntry({
               Save Entry
             </div>
             {/* <div
-              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-red-800 border border-blue-500 hover:bg-red-200 hover:border-blue-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation"
+              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-red-800 border border-indigo-500 hover:bg-red-200 hover:border-indigo-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation"
               onClick={handleSave}
             >
               <svg
@@ -1000,7 +1045,7 @@ export default function OilPositionEntry({
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-blue-800 border border-blue-500 hover:border-blue-600 hover:bg-blue-50 transition-colors"
+              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-indigo-800 border border-indigo-500 hover:border-indigo-600 hover:bg-indigo-50 transition-colors"
             >
               <svg
                 className="w-4 h-4 mr-2"
@@ -1019,7 +1064,7 @@ export default function OilPositionEntry({
             </button>
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-blue-800 border border-blue-500 hover:border-blue-600 hover:bg-blue-50 transition-colors"
+              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-indigo-800 border border-indigo-500 hover:border-indigo-600 hover:bg-indigo-50 transition-colors"
             >
               <svg
                 className="w-4 h-4 mr-2"
@@ -1038,7 +1083,7 @@ export default function OilPositionEntry({
             </button>
             {/* <button
               onClick={() => setIsSidebarOpen(true)}
-              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-blue-800 border border-blue-500 hover:border-blue-600 hover:bg-blue-50 transition-colors"
+              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-indigo-800 border border-indigo-500 hover:border-indigo-600 hover:bg-indigo-50 transition-colors"
             >
               <svg
                 className="w-4 h-4 mr-2"
@@ -1060,7 +1105,7 @@ export default function OilPositionEntry({
 
         <div className="flex gap-2 ml-auto">
           <button
-            className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-gray-800 border border-blue-500 hover:bg-gray-200 hover:border-blue-600 transition-colors shadow-sm btn-interactive ripple hover-lift focus-elevation"
+            className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-gray-800 border border-indigo-500 hover:bg-gray-200 hover:border-indigo-600 transition-colors shadow-sm btn-interactive ripple hover-lift focus-elevation"
             onClick={onBackToList}
           >
             <svg
@@ -1079,7 +1124,7 @@ export default function OilPositionEntry({
             Back to List
           </button>
           <button
-            className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-green-800 border border-blue-500 hover:bg-green-200 hover:border-blue-600 transition-colors shadow-sm btn-interactive ripple hover-lift focus-elevation"
+            className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-green-800 border border-indigo-500 hover:bg-green-200 hover:border-indigo-600 transition-colors shadow-sm btn-interactive ripple hover-lift focus-elevation"
             onClick={handleSave}
           >
             <svg
@@ -1129,37 +1174,37 @@ export default function OilPositionEntry({
 
               return (
                 <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-blue-50 sticky top-0 z-20">
+              <thead className="bg-indigo-50 sticky top-0 z-20">
                 {(() => {
                   return (
                     <>
                       <tr>
                         <th
-                          className="px-8 py-3 text-left text-xs font-medium text-blue-800 uppercase tracking-wider sticky left-0 z-30 bg-blue-50"
+                          className="px-8 py-3 text-left text-xs font-medium text-indigo-800 uppercase tracking-wider sticky left-0 z-30 bg-indigo-50"
                           rowSpan={2}
                         >
                           No
                         </th>
                         <th
-                          className="px-8 py-3 text-left text-xs font-medium text-blue-800 uppercase tracking-wider sticky left-20 z-30 bg-blue-50"
+                          className="px-8 py-3 text-left text-xs font-medium text-indigo-800 uppercase tracking-wider sticky left-20 z-30 bg-indigo-50"
                           rowSpan={2}
                         >
                           Description
                         </th>
                         <th
-                          className="px-8 py-3 text-left text-xs font-medium text-blue-800 uppercase tracking-wider z-20 bg-blue-50"
+                          className="px-8 py-3 text-left text-xs font-medium text-indigo-800 uppercase tracking-wider z-20 bg-indigo-50"
                           rowSpan={2}
                         >
                           Product Row
                         </th>
                         <th
-                          className="px-8 py-3 text-left text-xs font-medium text-blue-800 uppercase tracking-wider z-20 bg-blue-50"
+                          className="px-8 py-3 text-left text-xs font-medium text-indigo-800 uppercase tracking-wider z-20 bg-indigo-50"
                           rowSpan={2}
                         >
                           Crude Fat %
                         </th>
                         <th
-                          className="px-8 py-3 text-left text-xs font-medium text-blue-800 uppercase tracking-wider z-20 bg-blue-50"
+                          className="px-8 py-3 text-left text-xs font-medium text-indigo-800 uppercase tracking-wider z-20 bg-indigo-50"
                           rowSpan={2}
                         >
                           UOM
@@ -1168,7 +1213,7 @@ export default function OilPositionEntry({
                           <th
                             key={groupName}
                             colSpan={groupMap[groupName].length}
-                            className={`px-8 py-3 text-center text-xs font-medium text-blue-800 uppercase tracking-wider z-20 ${defaultColors[index % defaultColors.length]}`}
+                            className={`px-8 py-3 text-center text-xs font-medium text-indigo-800 uppercase tracking-wider z-20 ${defaultColors[index % defaultColors.length]}`}
                           >
                             {groupName}
                           </th>
@@ -1179,7 +1224,7 @@ export default function OilPositionEntry({
                           groupMap[groupName].map((product) => (
                             <th
                               key={product.productID}
-                              className="px-8 py-3 text-left text-xs font-medium text-blue-800 uppercase tracking-wider z-20 bg-blue-50"
+                              className="px-8 py-3 text-left text-xs font-medium text-indigo-800 uppercase tracking-wider z-20 bg-indigo-50"
                             >
                               {product.productCode}
                             </th>
@@ -1201,14 +1246,14 @@ export default function OilPositionEntry({
                         key={category.categoryID}
                         className={
                           isTotalRow
-                            ? "bg-blue-50 hover:bg-blue-100"
+                            ? "bg-indigo-50 hover:bg-indigo-100"
                             : "hover:bg-gray-50"
                         }
                       >
                         <td
                           className={`px-8 py-4 whitespace-nowrap text-sm font-medium sticky left-0 z-10 ${
                             isTotalRow
-                              ? "bg-blue-50 text-blue-800"
+                              ? "bg-indigo-50 text-indigo-800"
                               : "bg-white text-gray-900"
                           }`}
                         >
@@ -1217,7 +1262,7 @@ export default function OilPositionEntry({
                         <td
                           className={`px-8 py-4 whitespace-nowrap text-sm sticky left-20 z-10 ${
                             isTotalRow
-                              ? "bg-blue-50 text-blue-700"
+                              ? "bg-indigo-50 text-indigo-700"
                               : "bg-white text-gray-500"
                           }`}
                         >
@@ -1225,21 +1270,21 @@ export default function OilPositionEntry({
                         </td>
                         <td
                           className={`px-8 py-4 whitespace-nowrap text-sm ${
-                            isTotalRow ? "text-blue-700" : "text-gray-500"
+                            isTotalRow ? "text-indigo-700" : "text-gray-500"
                           }`}
                         >
                           {category.productRow}
                         </td>
                         <td
                           className={`px-8 py-4 whitespace-nowrap text-sm ${
-                            isTotalRow ? "text-blue-700" : "text-gray-500"
+                            isTotalRow ? "text-indigo-700" : "text-gray-500"
                           }`}
                         >
                           {category.crudeFat}
                         </td>
                         <td
                           className={`px-8 py-4 whitespace-nowrap text-sm ${
-                            isTotalRow ? "text-blue-700" : "text-gray-500"
+                            isTotalRow ? "text-indigo-700" : "text-gray-500"
                           }`}
                         >
                           {category.uom}
@@ -1257,11 +1302,16 @@ export default function OilPositionEntry({
                           const isRow5OilPercent = 
                             category.no === "5.0" && (productCode.endsWith("%") || productCode.endsWith(" %"));
 
+                          // Special case: rows 6.0 and 6.1 P column should be read-only (calculated from 1.0)
+                          const isRow6PCalculated = 
+                            (category.no === "6.0" || category.no === "6.1") && productCode === "P";
+
                           const isCalculatedCell =
                             (category.crudeFat !== null &&
                               product &&
                               product.productCode === category.productRow) ||
-                            isOilProductCalculated;
+                            isOilProductCalculated ||
+                            isRow6PCalculated;
 
                           return (
                             <td
@@ -1275,17 +1325,19 @@ export default function OilPositionEntry({
                                 disabled={Boolean(
                                   (isTotalRow && !isRow5OilPercent) || isCalculatedCell
                                 )}
-                                className={`border rounded-lg px-2 py-1 w-24 text-center focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+                                className={`border rounded-lg px-2 py-1 w-24 text-center focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                                   isTotalRow && !isRow5OilPercent
-                                    ? "bg-blue-100 text-blue-800 font-medium cursor-not-allowed"
+                                    ? "bg-indigo-100 text-indigo-800 font-medium cursor-not-allowed"
                                     : isCalculatedCell
                                     ? "bg-gray-100 text-gray-600 cursor-not-allowed"
                                     : ""
                                 }`}
                                 value={
-                                  gridData[category.categoryID]?.[
-                                    product.productID
-                                  ] ?? ""
+                                  (gridData[category.categoryID]?.[product.productID] ?? null) != null
+                                    ? ((isTotalRow && !isRow5OilPercent) || isCalculatedCell)
+                                      ? String((gridData[category.categoryID]?.[product.productID] as number).toFixed(2))
+                                      : String(gridData[category.categoryID]?.[product.productID])
+                                    : ""
                                 }
                                 onChange={(e) =>
                                   handleCellChange(
@@ -1294,6 +1346,12 @@ export default function OilPositionEntry({
                                     e.target.value
                                   )
                                 }
+                                onBlur={(e) => {
+                                  const val = parseFloat(e.target.value);
+                                  if (!isNaN(val)) {
+                                    e.target.value = val.toFixed(2);
+                                  }
+                                }}
                               />
                             </td>
                           );

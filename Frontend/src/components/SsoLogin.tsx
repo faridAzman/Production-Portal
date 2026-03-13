@@ -83,10 +83,10 @@ export function SsoLogin({ onLogin }: SsoLoginProps) {
 
   if (isProcessing) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-gray-50 to-indigo-50 flex items-center justify-center py-12 px-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#F9FAFB] via-[#EEF2FF] to-[#F9FAFB] flex items-center justify-center py-12 px-4">
         <div className="max-w-md w-full">
           <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 text-center">
-            <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600 mx-auto mb-6"></div>
+            <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-indigo-600 mx-auto mb-6"></div>
             <h2 className="text-xl font-semibold text-gray-900 mb-2">
               Processing Single Sign-On
             </h2>
@@ -95,7 +95,7 @@ export function SsoLogin({ onLogin }: SsoLoginProps) {
             </p>
             <p className="text-xs text-gray-400">
               This should only take a moment. If this takes longer than 5 seconds,
-              please <a href="/login" className="text-blue-600 hover:underline">click here</a>.
+              please <a href="/login" className="text-indigo-600 hover:underline">click here</a>.
             </p>
           </div>
         </div>
@@ -104,11 +104,11 @@ export function SsoLogin({ onLogin }: SsoLoginProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-gray-50 to-indigo-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-[#F9FAFB] via-[#EEF2FF] to-[#F9FAFB] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full">
         <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
           {/* Error Icon */}
-          <div className="rounded-full bg-red-100 p-3 inline-block mb-4 mx-auto block">
+          <div className="rounded-full bg-red-100 p-3 mb-4 mx-auto flex justify-center">
             <svg
               className="w-8 h-8 text-red-600"
               fill="none"
@@ -148,7 +148,7 @@ export function SsoLogin({ onLogin }: SsoLoginProps) {
           <div className="space-y-3">
             <button
               onClick={() => navigate('/login')}
-              className="w-full bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+              className="w-full bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition-colors"
             >
               Go to Login
             </button>
