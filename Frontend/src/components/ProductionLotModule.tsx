@@ -1,14 +1,8 @@
-import { ArrowLeft, LogOut } from "lucide-react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import ProductionLotEntry from "./ProductionLotEntry";
 import ProductionLotList from "./ProductionLotList";
 
-interface ProductionLotModuleProps {
-  userId: string;
-  onLogout: () => void;
-}
-
-export default function ProductionLotModule({ userId, onLogout }: ProductionLotModuleProps) {
+export default function ProductionLotModule() {
   const [searchParams] = useSearchParams();
   const isEntryMode = Boolean(searchParams.get("id") || searchParams.get("mode"));
 
@@ -27,7 +21,7 @@ export default function ProductionLotModule({ userId, onLogout }: ProductionLotM
               Compact workspace for lot tracking, QA status, and shipment assignment.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          {/* <div className="flex flex-wrap items-center gap-3">
             <div className="rounded-full border border-white/10 bg-white/10 px-3 py-1 text-[12px] font-medium text-slate-200">
               Signed in as {userId}
             </div>
@@ -45,7 +39,7 @@ export default function ProductionLotModule({ userId, onLogout }: ProductionLotM
               <LogOut className="h-3.5 w-3.5" />
               Logout
             </button>
-          </div>
+          </div> */}
         </div>
       </header>
 

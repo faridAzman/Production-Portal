@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './components/Login';
 import { SsoLogin } from './components/SsoLogin';
-import Dashboard from './components/Dashboard';
-import ProductionLotModule from './components/ProductionLotModule';
+import AppLayout from './components/AppLayout';
 import { setAuthToken } from './services/api';
 import { SsoHandler } from './services/ssoHandler';
 
@@ -70,42 +69,19 @@ function App() {
           path="/login"
           element={
             isAuthenticated ? (
-              <Navigate to="/dashboard" replace />
+              <Navigate to="/home" replace />
             ) : (
               <Login onLogin={handleLogin} />
             )
           }
         />
 
-        {/* Protected dashboard route */}
+        {/* Protected app layout route - wraps all authenticated pages */}
         <Route
-          path="/dashboard/*"
+          path="/*"
           element={
             isAuthenticated ? (
-              <Dashboard userId={userId} role={role} token={token} onLogout={handleLogout} />
-            ) : (
-              <Navigate to="/login" replace />
-            )
-          }
-        />
-
-        <Route
-          path="/ProductionLot"
-          element={
-            isAuthenticated ? (
-              <ProductionLotModule userId={userId} onLogout={handleLogout} />
-            ) : (
-              <Navigate to="/login" replace />
-            )
-          }
-        />
-
-        {/* Default redirect */}
-        <Route
-          path="/"
-          element={
-            isAuthenticated ? (
-              <Navigate to="/dashboard" replace />
+              <AppLayout userId={userId} role={role} token={token} onLogout={handleLogout} />
             ) : (
               <Navigate to="/login" replace />
             )

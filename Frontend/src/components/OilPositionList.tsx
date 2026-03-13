@@ -90,7 +90,7 @@ export default function OilPositionList({
               Oil Position List
             </h2>
             <div className="flex gap-2 ml-auto">
-              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-gray-800 hover:bg-gray-200 border border-blue-500 hover:border-blue-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation">
+              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-gray-800 hover:bg-gray-200 border border-indigo-500 hover:border-indigo-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation">
                 <svg
                   className="w-4 h-4 mr-2"
                   fill="none"
@@ -106,7 +106,7 @@ export default function OilPositionList({
                 </svg>
                 Filter
               </div>
-              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-blue-800 hover:bg-blue-200 border border-blue-500 hover:border-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-lg btn-interactive ripple hover-lift focus-elevation disabled:hover:transform-none">
+              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-indigo-800 hover:bg-indigo-100 border border-indigo-500 hover:border-indigo-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-lg btn-interactive ripple hover-lift focus-elevation disabled:hover:transform-none">
                 <svg
                   className="w-4 h-4 mr-2"
                   fill="none"
@@ -122,7 +122,7 @@ export default function OilPositionList({
                 </svg>
                 Edit
               </div>
-              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-green-800 hover:bg-green-200 border border-blue-500 hover:border-blue-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation">
+              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-green-800 hover:bg-green-200 border border-indigo-500 hover:border-indigo-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation">
                 <svg
                   className="w-4 h-4 mr-2"
                   fill="none"
@@ -156,7 +156,7 @@ export default function OilPositionList({
           <div className="flex gap-2 ml-auto">
             <button
               onClick={() => setIsFilterSidebarOpen(true)}
-              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-gray-800 hover:bg-gray-200 border border-blue-500 hover:border-blue-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation"
+              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-gray-800 hover:bg-gray-200 border border-indigo-500 hover:border-indigo-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation"
             >
               <svg
                 className="w-4 h-4 mr-2"
@@ -176,7 +176,7 @@ export default function OilPositionList({
             <button
               onClick={handleEdit}
               disabled={!selectedEntry}
-              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-blue-800 hover:bg-blue-200 border border-blue-500 hover:border-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-lg btn-interactive ripple hover-lift focus-elevation disabled:hover:transform-none"
+              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-indigo-800 hover:bg-indigo-100 border border-indigo-500 hover:border-indigo-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-lg btn-interactive ripple hover-lift focus-elevation disabled:hover:transform-none"
             >
               <svg
                 className="w-4 h-4 mr-2"
@@ -195,7 +195,7 @@ export default function OilPositionList({
             </button>
             <button
               onClick={onNew}
-              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-green-800 hover:bg-green-200 border border-blue-500 hover:border-blue-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation"
+              className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-green-800 hover:bg-green-200 border border-indigo-500 hover:border-indigo-600 transition-colors shadow-lg btn-interactive ripple hover-lift focus-elevation"
             >
               <svg
                 className="w-4 h-4 mr-2"
@@ -299,7 +299,7 @@ export default function OilPositionList({
         <div className="bg-white shadow overflow-hidden sm:rounded-md h-full">
           <div className="overflow-x-auto max-h-[calc(100vh-200px)]">
             <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-blue-50 sticky top-0">
+              <thead className="bg-indigo-50 sticky top-0">
                 <tr>
                   <th className="px-8 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Doc No
@@ -319,7 +319,7 @@ export default function OilPositionList({
                       key={entry.entryID}
                       className={`table-row-interactive cursor-pointer transition-smooth ${
                         selectedEntry?.entryID === entry.entryID
-                          ? "bg-blue-50 border-l-4 border-blue-500 shadow-sm"
+                          ? "bg-indigo-50 border-l-4 border-indigo-500 shadow-sm"
                           : ""
                       }`}
                       onClick={() => setSelectedEntry(entry)}

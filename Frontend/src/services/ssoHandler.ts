@@ -55,12 +55,13 @@ export class SsoHandler {
    */
   static async processSsoToken(
     ssoToken: string,
-    apiCall: (token: string) => Promise<{ token: string; userID: string; role: string }>
+    apiCall: (token: string) => Promise<{ token: string; userID: string; role: string; email: string }>
   ): Promise<{
     success: boolean;
     token?: string;
     userId?: string;
     role?: string;
+    email?: string;
     error?: string;
   }> {
     console.log('[SSO] Processing SSO token from WPortal');
@@ -80,7 +81,8 @@ export class SsoHandler {
         success: true,
         token: response.token,
         userId: response.userID,
-        role: response.role
+        role: response.role,
+        email: response.email
       };
     } catch (error: unknown) {
       const errorMessage = extractErrorMessage(error);
@@ -139,7 +141,7 @@ export class SsoHandler {
    * Debug helper - logs current SSO parameters
    * Useful for troubleshooting SSO flow
    */
-  static debugLogCurrentParams(): void {
+  static debugLogCurrentParams(): { hasSsoToken: boolean; tokenLength: number; redirectTo: string; userId: string; fullUrl: string } {
     const params = new URLSearchParams(window.location.search);
     const debugInfo = {
       hasSsoToken: params.has(this.SSO_TOKEN_PARAM),
@@ -149,7 +151,7 @@ export class SsoHandler {
       fullUrl: window.location.href
     };
     console.log('[SSO] Current Parameters:', debugInfo);
-    return debugInfo as any;
+    return debugInfo;
   }
 }
 

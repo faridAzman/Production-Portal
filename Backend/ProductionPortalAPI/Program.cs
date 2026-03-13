@@ -104,6 +104,24 @@ using (var scope = app.Services.CreateScope())
         ");
     }
     catch { }
+
+    // Create PublicHoliday table if it doesn't exist
+    try
+    {
+        context.Database.ExecuteSqlRaw(@"
+            IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='PublicHoliday' AND xtype='U')
+            CREATE TABLE [dbo].[PublicHoliday] (
+                [Id] INT IDENTITY(1,1) PRIMARY KEY NOT NULL,
+                [HolidayDate] DATE NOT NULL,
+                [HolidayName] NVARCHAR(255) NOT NULL,
+                [Country] NVARCHAR(100) NOT NULL,
+                [State] NVARCHAR(100) NULL,
+                [IsRecurring] BIT NOT NULL DEFAULT 0,
+                [CreatedAt] DATETIME2 NOT NULL DEFAULT GETUTCDATE()
+            );
+        ");
+    }
+    catch { }
     
     if (!context.Users.Any())
     {
