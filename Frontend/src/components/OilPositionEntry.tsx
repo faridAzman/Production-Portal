@@ -715,7 +715,7 @@ export default function OilPositionEntry({
 
       // Calculate O: (A / B) × O%
       const oPercent = grid[row.categoryID]?.[oPercentProduct.productID] || 0;
-      const oValue = (A / B) * oPercent;
+      const oValue = (A / B) * oPercent * -1;
 
       grid[row.categoryID][oProduct.productID] = oValue;
 
@@ -754,13 +754,13 @@ export default function OilPositionEntry({
     if (!grid[row6.categoryID]) {
       grid[row6.categoryID] = {};
     }
-    grid[row6.categoryID][pProduct.productID] = pValue;
+    grid[row6.categoryID][pProduct.productID] = pValue * -1;
 
     // Assign to row 6.1
     if (!grid[row6_1.categoryID]) {
       grid[row6_1.categoryID] = {};
     }
-    grid[row6_1.categoryID][pProduct.productID] = pValue;
+    grid[row6_1.categoryID][pProduct.productID] = pValue * -1;
 
     if (pValue > 0) {
       console.log(

@@ -191,7 +191,7 @@ function AppLayout({ userId, role, token, onLogout }: AppLayoutProps) {
           <Tooltip text="Home">
             <Link
               to="/home"
-              className={`flex items-center py-2 rounded-lg text-sm font-medium transition-all duration-300 ${sidebarExpanded ? "w-full px-3" : "w-12 justify-center items-center"} ${
+              className={`flex items-center py-2 rounded-lg text-sm font-medium transition-all duration-300 ${sidebarExpanded ? "w-full px-3" : "w-14 justify-center items-center"} ${
                 location.pathname === "/home"
                   ? `bg-white text-indigo-700 shadow-sm ${
                       sidebarExpanded
@@ -234,7 +234,7 @@ function AppLayout({ userId, role, token, onLogout }: AppLayoutProps) {
                     }));
                   }
                 }}
-                className={`flex items-center py-2 rounded-lg text-sm font-medium transition-all duration-150 ${sidebarExpanded ? "w-full px-3" : "w-12 justify-center items-center"} ${
+                className={`flex items-center py-2 rounded-lg text-sm font-medium transition-all duration-150 ${sidebarExpanded ? "w-full px-3" : "w-14 justify-center items-center"} ${
                   location.pathname === "/OilPositionList" || location.pathname === "/OilPositionEntry" || location.pathname === "/OilPositionMaintenance"
                     ? `bg-white text-indigo-700 shadow-sm ${
                         sidebarExpanded
@@ -349,7 +349,7 @@ function AppLayout({ userId, role, token, onLogout }: AppLayoutProps) {
                     }));
                   }
                 }}
-                className={`flex items-center py-2 rounded-lg text-sm font-medium transition-all duration-150 ${sidebarExpanded ? "w-full px-3" : "w-12 justify-center items-center"} ${
+                className={`flex items-center py-2 rounded-lg text-sm font-medium transition-all duration-150 ${sidebarExpanded ? "w-full px-3" : "w-14 justify-center items-center"} ${
                   location.pathname === "/InventoryPlanList" || location.pathname === "/InventoryPlanEntry"
                     ? `bg-white text-indigo-700 shadow-sm ${
                         sidebarExpanded
@@ -445,7 +445,7 @@ function AppLayout({ userId, role, token, onLogout }: AppLayoutProps) {
             <Link
               to="/ProductionLot"
               className={`flex items-center py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
-                sidebarExpanded ? "w-full px-3" : "w-12 justify-center items-center"
+                sidebarExpanded ? "w-full px-3" : "w-14 justify-center items-center"
               } ${
                 location.pathname.startsWith("/ProductionLot")
                   ? `bg-white text-indigo-700 shadow-sm ${

@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 // Prefer an explicit environment variable, otherwise use the same-origin /api path.
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+// const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+const API_BASE_URL = 'http://192.168.1.47:8531/api';
 
 const getStoredToken = () => {
   if (typeof window === 'undefined') {
